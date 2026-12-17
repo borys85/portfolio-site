@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borys Kravchenko — AI Automation Engineer &amp; Python Developer</title>
+  <meta name="description" content="Разработка Telegram-ботов, web scraping, AI-интеграции и автоматизация процессов. Python Developer & AI Automation Engineer." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { 950: '#0a0e14', 900: '#0f141d', 800: '#161d29', 700: '#1e2735' },
+            accent: { DEFAULT: '#22d3ee', dark: '#0891b2' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body class="bg-ink-950 text-slate-300 font-sans antialiased selection:bg-accent/30 selection:text-white">
+
+  <!-- ===== Header / Nav ===== -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-ink-950/80 backdrop-blur-md">
+    <nav class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="font-mono font-semibold text-white text-lg tracking-tight">
+        bk<span class="text-accent">_</span>kravchenko
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#about" data-i18n="meta.menu_about">Обо мне</a>
+        <a href="#services" data-i18n="meta.menu_services">Услуги</a>
+        <a href="#portfolio" data-i18n="meta.menu_portfolio">Портфолио</a>
+        <a href="#contact" data-i18n="meta.menu_contact">Контакты</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Language switcher (logic in Task 3) -->
+        <div class="flex items-center rounded-lg border border-white/10 overflow-hidden text-xs font-mono">
+          <button type="button" data-lang="ru" class="lang-btn px-2.5 py-1.5 bg-accent/15 text-accent">RU</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 hover:text-white transition-colors">EN</button>
+          <button type="button" data-lang="cn" class="lang-btn px-2.5 py-1.5 hover:text-white transition-colors">CN</button>
+        </div>
+        <!-- Mobile menu button -->
+        <button type="button" id="menu-btn" class="md:hidden p-2 text-slate-300 hover:text-white" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 bg-ink-900">
+      <div class="px-4 py-3 flex flex-col gap-1 text-sm font-medium">
+        <a href="#about" data-i18n="meta.menu_about">Обо мне</a>
+        <a href="#services" data-i18n="meta.menu_services">Услуги</a>
+        <a href="#portfolio" data-i18n="meta.menu_portfolio">Портфолио</a>
+        <a href="#contact" data-i18n="meta.menu_contact">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section id="hero" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+      <!-- subtle grid background -->
+      <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px]"></div>
+      <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[720px] rounded-full bg-accent/10 blur-[140px]"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="font-mono text-accent text-sm mb-4" data-i18n="hero.greeting">&gt; hello_world()</p>
+        <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight">
+          Borys Kravchenko
+        </h1>
+        <p class="mt-4 text-xl sm:text-2xl font-semibold text-slate-200" data-i18n-html="hero.role">
+          AI Automation Engineer <span class="text-slate-500">&amp;</span> Python Developer
+        </p>
+        <p class="mt-6 max-w-2xl text-base sm:text-lg text-slate-400 leading-relaxed" data-i18n="hero.subtitle">
+          Автоматизирую бизнес-процессы с помощью Python, Telegram-ботов и LLM.
+          Соединяю инженерную дисциплину и современные AI-технологии, чтобы решать ваши задачи быстро и надёжно.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#contact"
+             class="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-ink-950 hover:bg-cyan-300 transition-colors">
+            <span data-i18n="hero.cta_contact">Связаться</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#portfolio"
+             class="inline-flex items-center gap-2 rounded-lg border border-white/15 px-6 py-3 text-sm font-semibold text-white hover:border-accent hover:text-accent transition-colors">
+            <span data-i18n="hero.cta_portfolio">Смотреть проекты</span>
+          </a>
+        </div>
+
+        <div class="mt-14 flex flex-wrap gap-3 font-mono text-xs text-slate-400">
+          <span class="rounded-full border border-white/10 bg-ink-800/60 px-3 py-1.5">Python</span>
+          <span class="rounded-full border border-white/10 bg-ink-800/60 px-3 py-1.5">FastAPI</span>
+          <span class="rounded-full border border-white/10 bg-ink-800/60 px-3 py-1.5">aiogram</span>
+          <span class="rounded-full border border-white/10 bg-ink-800/60 px-3 py-1.5">LLM / OpenAI</span>
+          <span class="rounded-full border border-white/10 bg-ink-800/60 px-3 py-1.5">Scraping</span>
+          <span class="rounded-full border border-white/10 bg-ink-800/60 px-3 py-1.5">Docker</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="py-20 sm:py-24 border-t border-white/5">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="font-mono text-accent text-sm mb-2" data-i18n="about.label">01. about</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="about.title">Обо мне</h2>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-3">
+          <div class="lg:col-span-2 space-y-4 text-slate-400 leading-relaxed">
+            <p data-i18n-html="about.p1">
+              Меня зовут Борис. Я Python-разработчик и инженер по AI-автоматизации.
+              Мой путь начался в инженерной сфере: годы работы в должности <span class="text-slate-200 font-medium">главного инженера (Chief Engineer)</span>
+              научили меня ответственности за результат, точности в расчётах и умению выстраивать процессы,
+              которые не подводят под нагрузкой.
+            </p>
+            <p data-i18n-html="about.p2">
+              Сегодня я применяю этот подход в программировании: разрабатываю Telegram-ботов,
+              системы web scraping, интегрирую LLM и нейросети в бизнес-процессы и автоматизирую рутину,
+              экономя время и деньги компаний.
+            </p>
+            <p data-i18n-html="about.p3">
+              Берусь за проекты под ключ — от идеи до развёртывания на сервере.
+              Ценю прозрачные сроки, чистый код и понятную поддержку после сдачи.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-ink-900 p-6">
+            <h3 class="font-mono text-sm text-accent mb-4" data-i18n="about.skills_title">// ключевые навыки</h3>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Python, FastAPI, SQLAlchemy</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Telegram-боты (aiogram)</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>LLM-интеграции (OpenAI API, промпт-инжиниринг)</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Web scraping (Playwright, BeautifulSoup)</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Docker, Linux, CI/CD</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section id="services" class="py-20 sm:py-24 border-t border-white/5 bg-ink-900/40">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="font-mono text-accent text-sm mb-2" data-i18n="services.label">02. services</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="services.title">Услуги</h2>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2">
+          <!-- Telegram bots -->
+          <div class="group rounded-2xl border border-white/10 bg-ink-900 p-6 hover:border-accent/50 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-accent/10 text-accent flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2" data-i18n="services.bot_title">Разработка Telegram-ботов</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="services.bot_text">
+              Боты любой сложности: приём заявок, оплаты, уведомления, админ-панели, интеграции с внешними API.
+            </p>
+          </div>
+
+          <!-- Web scraping -->
+          <div class="group rounded-2xl border border-white/10 bg-ink-900 p-6 hover:border-accent/50 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-accent/10 text-accent flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2" data-i18n="services.scraping_title">Web Scraping и парсинг данных</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="services.scraping_text">
+              Сбор данных с сайтов и маркетплейсов, мониторинг цен и конкурентов, парсинг с обходом защит и выгрузкой в БД/Excel.
+            </p>
+          </div>
+
+          <!-- AI integrations -->
+          <div class="group rounded-2xl border border-white/10 bg-ink-900 p-6 hover:border-accent/50 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-accent/10 text-accent flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.1a3.75 3.75 0 013.9 0l6.5 3.9a3.75 3.75 0 011.85 3.24v7.52A3.75 3.75 0 0118.15 21l-6.5 3.9" opacity="0"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2" data-i18n="services.ai_title">AI-интеграции и LLM</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="services.ai_text">
+              Подключение ChatGPT/Claude к вашим процессам: ИИ-ассистенты, обработка документов, генерация контента, RAG-системы.
+            </p>
+          </div>
+
+          <!-- Process automation -->
+          <div class="group rounded-2xl border border-white/10 bg-ink-900 p-6 hover:border-accent/50 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-accent/10 text-accent flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 4.06l-.91-.37a1.87 1.87 0 00-2.44 1.02l-.37.9a1.87 1.87 0 01-2.44 1.03M4.06 13.66l-.37.91a1.87 1.87 0 001.02 2.44l.9.37a1.87 1.87 0 011.03 2.44m9.7-3.48l.91.37a1.87 1.87 0 002.44-1.02l.37-.9a1.87 1.87 0 012.44-1.03m-3.48-9.7l.37-.91a1.87 1.87 0 00-1.02-2.44" opacity="0"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.08a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h.08a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.08a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2" data-i18n="services.auto_title">Автоматизация процессов</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="services.auto_text">
+              Автоматизирую рутину: отчёты, рассылки, обмен данными между сервисами, CRM-интеграции, скрипты и внутренние инструменты.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Portfolio ===== -->
+    <section id="portfolio" class="py-20 sm:py-24 border-t border-white/5">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="font-mono text-accent text-sm mb-2" data-i18n="portfolio.label">03. portfolio</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="portfolio.title">Портфолио</h2>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <!-- Mod Bot -->
+          <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
+            <div class="h-36 bg-gradient-to-br from-accent/20 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-3xl font-semibold text-accent/70">MOD</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-semibold text-white">Mod Bot</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="portfolio.mod_text">
+                Telegram-бот для модерации сообществ: анти-спам, фильтры, авто-муры, логирование и удобная админка.
+              </p>
+              <a href="https://github.com/borys85" target="_blank" rel="noopener"
+                 class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-cyan-300 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
+                <span data-i18n="portfolio.github">GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Garant Bot -->
+          <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
+            <div class="h-36 bg-gradient-to-br from-emerald-500/20 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-3xl font-semibold text-emerald-400/70">GAR</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-semibold text-white">Garant Bot</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="portfolio.garant_text">
+                Бот-помощник по гарантийному обслуживанию: проверка статуса заявки, уведомления и интеграция с базой данных.
+              </p>
+              <a href="https://github.com/borys85" target="_blank" rel="noopener"
+                 class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-cyan-300 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
+                <span data-i18n="portfolio.github">GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Crypto Tracker -->
+          <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
+            <div class="h-36 bg-gradient-to-br from-amber-500/20 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-3xl font-semibold text-amber-400/70">₿TC</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-semibold text-white">Crypto Tracker</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="portfolio.crypto_text">
+                Сервис мониторинга криптовалют: курсы, алерты по пороговым значениям, графики и отчёты в Telegram.
+              </p>
+              <a href="https://github.com/borys85" target="_blank" rel="noopener"
+                 class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-cyan-300 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
+                <span data-i18n="portfolio.github">GitHub</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="mt-8 text-sm text-slate-500">
+          <span data-i18n="portfolio.more">Больше проектов — в моём профиле</span>
+          <a href="https://github.com/borys85" target="_blank" rel="noopener" class="text-accent hover:text-cyan-300 font-medium transition-colors">github.com/borys85</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="py-20 sm:py-24 border-t border-white/5 bg-ink-900/40">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="font-mono text-accent text-sm mb-2" data-i18n="contact.label">04. contact</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="contact.title">Связаться со мной</h2>
+        <p class="mt-4 max-w-2xl text-slate-400" data-i18n="contact.subtitle">
+          Расскажите о задаче — отвечу в течение суток и предложу решение с оценкой сроков и стоимости.
+        </p>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-5">
+          <!-- Form (wired to /api/submit-lead in Task 4) -->
+          <form id="lead-form" class="lg:col-span-3 rounded-2xl border border-white/10 bg-ink-900 p-6 sm:p-8 space-y-5" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-200 mb-1.5"><span data-i18n="contact.form_name">Имя</span> <span class="text-accent">*</span></label>
+                <input type="text" id="name" name="name" required minlength="2"
+                       class="w-full rounded-lg border border-white/10 bg-ink-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+                       data-i18n-placeholder="contact.name_placeholder"
+                       placeholder="Как к вам обращаться" />
+              </div>
+              <div>
+                <label for="contact" class="block text-sm font-medium text-slate-200 mb-1.5"><span data-i18n="contact.form_contact">Контакт</span> <span class="text-accent">*</span></label>
+                <input type="text" id="contact" name="contact" required
+                       class="w-full rounded-lg border border-white/10 bg-ink-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
+                       data-i18n-placeholder="contact.contact_placeholder"
+                       placeholder="Email или @telegram" />
+              </div>
+            </div>
+
+            <div>
+              <label for="description" class="block text-sm font-medium text-slate-200 mb-1.5"><span data-i18n="contact.form_description">Описание задачи</span> <span class="text-accent">*</span></label>
+              <textarea id="description" name="description" rows="4" required minlength="10"
+                        class="w-full rounded-lg border border-white/10 bg-ink-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors resize-y"
+                        data-i18n-placeholder="contact.description_placeholder"
+                        placeholder="Что нужно сделать? Желательно: цель, сроки, примеры"></textarea>
+            </div>
+
+            <div>
+              <label for="budget" class="block text-sm font-medium text-slate-200 mb-1.5" data-i18n="contact.form_budget">Примерный бюджет</label>
+              <select id="budget" name="budget"
+                      class="w-full rounded-lg border border-white/10 bg-ink-800 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors">
+                <option value="" data-i18n="contact.budget_none">Не выбран</option>
+                <option value="до $300">до $300</option>
+                <option value="$300–1000">$300–1000</option>
+                <option value="$1000–3000">$1000–3000</option>
+                <option value="более $3000">более $3000</option>
+                <option value="обсудим" data-i18n="contact.budget_talk">обсудим на созвоне</option>
+              </select>
+            </div>
+
+            <div id="form-message" class="hidden rounded-lg px-4 py-3 text-sm"></div>
+
+            <button type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-3 text-sm font-semibold text-ink-950 hover:bg-cyan-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              <span data-i18n="contact.submit">Отправить заявку</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
+            </button>
+            <p class="text-xs text-slate-500" data-i18n="contact.required_note">* — обязательные поля</p>
+          </form>
+
+          <!-- Socials -->
+          <div class="lg:col-span-2 space-y-4">
+            <a href="https://github.com/borys85" target="_blank" rel="noopener"
+               class="flex items-center gap-4 rounded-2xl border border-white/10 bg-ink-900 p-5 hover:border-accent/50 transition-colors">
+              <span class="w-10 h-10 rounded-lg bg-white/5 text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
+              </span>
+              <span>
+                <span class="block text-sm font-semibold text-white" data-i18n="contact.social_github">GitHub</span>
+                <span class="block text-xs text-slate-500">@borys85</span>
+              </span>
+            </a>
+
+            <a href="https://t.me/BorysBritva777" target="_blank" rel="noopener"
+               class="flex items-center gap-4 rounded-2xl border border-white/10 bg-ink-900 p-5 hover:border-accent/50 transition-colors">
+              <span class="w-10 h-10 rounded-lg bg-white/5 text-accent flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.94 21.37c.29 0 .44-.13.62-.3l7.4-7.21c.62-.6.55-1.06-.24-1.3l-9.3-2.9a.5.5 0 00-.38 0L.75 13.3c-.78.26-.83.72-.2 1.3l4.03 3.93c.2.2.44.24.7.1l2.9-1.5 4.6 3.4c.3.22.6.24.86.02l.3-.18zm.06 0L23.5 2.9 11.6 14.8l.4 6.57z" opacity="0"/><path d="M21.9 4.3L2.5 11.7c-1.1.4-1.1 1.1-.2 1.4l4.9 1.5 1.9 5.8c.2.6.4.8.8.8.4 0 .6-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.3-1.7zm-3 3.4l-8.6 7.8-.3 3.6-1.7-5.3 8.9-6.9c.4-.3.8-.1.5.2l1.2.6z"/></svg>
+              </span>
+              <span>
+                <span class="block text-sm font-semibold text-white" data-i18n="contact.social_telegram">Telegram</span>
+                <span class="block text-xs text-slate-500">@BorysBritva777</span>
+              </span>
+            </a>
+
+            <a href="mailto:bk.kravchenko@yandex.ru"
+               class="flex items-center gap-4 rounded-2xl border border-white/10 bg-ink-900 p-5 hover:border-accent/50 transition-colors">
+              <span class="w-10 h-10 rounded-lg bg-white/5 text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+              </span>
+              <span>
+                <span class="block text-sm font-semibold text-white" data-i18n="contact.social_email">Email</span>
+                <span class="block text-xs text-slate-500">bk.kravchenko@yandex.ru</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-white/5 py-8">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p class="font-mono" data-i18n="footer.rights">© 2026 Borys Kravchenko. All rights reserved.</p>
+      <p data-i18n="footer.built">Built with FastAPI + Tailwind CSS</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

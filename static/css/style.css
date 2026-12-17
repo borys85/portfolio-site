@@ -1,0 +1,20 @@
+/* Custom styles on top of Tailwind utilities */
+
+html {
+  scroll-padding-top: 5rem; /* offset anchors for the fixed header */
+}
+
+/* Thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2735;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee;
+}

@@ -1,0 +1,206 @@
+{
+  "ru": {
+    "meta": {
+      "title": "Borys Kravchenko — AI Automation Engineer и Python Developer",
+      "menu_about": "Обо мне",
+      "menu_services": "Услуги",
+      "menu_portfolio": "Портфолио",
+      "menu_contact": "Контакты"
+    },
+    "hero": {
+      "greeting": "> hello_world()",
+      "role": "AI Automation Engineer <span class=\"text-slate-500\">&amp;</span> Python Developer",
+      "subtitle": "Автоматизирую бизнес-процессы с помощью Python, Telegram-ботов и LLM. Соединяю инженерную дисциплину и современные AI-технологии, чтобы решать ваши задачи быстро и надёжно.",
+      "cta_contact": "Связаться",
+      "cta_portfolio": "Смотреть проекты"
+    },
+    "about": {
+      "label": "01. about",
+      "title": "Обо мне",
+      "p1": "Меня зовут Борис. Я Python-разработчик и инженер по AI-автоматизации. Мой путь начался в инженерной сфере: годы работы в должности <span class=\"text-slate-200 font-medium\">главного инженера (Chief Engineer)</span> научили меня ответственности за результат, точности в расчётах и умению выстраивать процессы, которые не подводят под нагрузкой.",
+      "p2": "Сегодня я применяю этот подход в программировании: разрабатываю Telegram-ботов, системы web scraping, интегрирую LLM и нейросети в бизнес-процессы и автоматизирую рутину, экономя время и деньги компаний.",
+      "p3": "Берусь за проекты под ключ — от идеи до развёртывания на сервере. Ценю прозрачные сроки, чистый код и понятную поддержку после сдачи.",
+      "skills_title": "// ключевые навыки"
+    },
+    "services": {
+      "label": "02. services",
+      "title": "Услуги",
+      "bot_title": "Разработка Telegram-ботов",
+      "bot_text": "Боты любой сложности: приём заявок, оплаты, уведомления, админ-панели, интеграции с внешними API.",
+      "scraping_title": "Web Scraping и парсинг данных",
+      "scraping_text": "Сбор данных с сайтов и маркетплейсов, мониторинг цен и конкурентов, парсинг с обходом защит и выгрузкой в БД/Excel.",
+      "ai_title": "AI-интеграции и LLM",
+      "ai_text": "Подключение ChatGPT/Claude к вашим процессам: ИИ-ассистенты, обработка документов, генерация контента, RAG-системы.",
+      "auto_title": "Автоматизация процессов",
+      "auto_text": "Автоматизирую рутину: отчёты, рассылки, обмен данными между сервисами, CRM-интеграции, скрипты и внутренние инструменты."
+    },
+    "portfolio": {
+      "label": "03. portfolio",
+      "title": "Портфолио",
+      "mod_text": "Telegram-бот для модерации сообществ: анти-спам, фильтры, авто-муры, логирование и удобная админка.",
+      "garant_text": "Бот-помощник по гарантийному обслуживанию: проверка статуса заявки, уведомления и интеграция с базой данных.",
+      "crypto_text": "Сервис мониторинга криптовалют: курсы, алерты по пороговым значениям, графики и отчёты в Telegram.",
+      "github": "GitHub",
+      "more": "Больше проектов — в моём профиле"
+    },
+    "contact": {
+      "label": "04. contact",
+      "title": "Связаться со мной",
+      "subtitle": "Расскажите о задаче — отвечу в течение суток и предложу решение с оценкой сроков и стоимости.",
+      "form_name": "Имя",
+      "form_contact": "Контакт",
+      "form_description": "Описание задачи",
+      "form_budget": "Примерный бюджет",
+      "name_placeholder": "Как к вам обращаться",
+      "contact_placeholder": "Email или @telegram",
+      "description_placeholder": "Что нужно сделать? Желательно: цель, сроки, примеры",
+      "budget_none": "Не выбран",
+      "budget_talk": "обсудим на созвоне",
+      "submit": "Отправить заявку",
+      "required_note": "* — обязательные поля",
+      "social_github": "GitHub",
+      "social_telegram": "Telegram",
+      "social_email": "Email"
+    },
+    "footer": {
+      "rights": "© 2026 Borys Kravchenko. All rights reserved.",
+      "built": "Built with FastAPI + Tailwind CSS"
+    }
+  },
+  "en": {
+    "meta": {
+      "title": "Borys Kravchenko — AI Automation Engineer & Python Developer",
+      "menu_about": "About",
+      "menu_services": "Services",
+      "menu_portfolio": "Portfolio",
+      "menu_contact": "Contact"
+    },
+    "hero": {
+      "greeting": "> hello_world()",
+      "role": "AI Automation Engineer <span class=\"text-slate-500\">&amp;</span> Python Developer",
+      "subtitle": "I automate business processes with Python, Telegram bots and LLMs. I combine engineering discipline with modern AI technologies to solve your tasks fast and reliably.",
+      "cta_contact": "Get in touch",
+      "cta_portfolio": "View projects"
+    },
+    "about": {
+      "label": "01. about",
+      "title": "About me",
+      "p1": "My name is Borys. I am a Python developer and AI automation engineer. My career started in engineering: years of working as a <span class=\"text-slate-200 font-medium\">Chief Engineer</span> taught me accountability, precision in calculations and how to build processes that never fail under load.",
+      "p2": "Today I apply this approach to programming: I build Telegram bots, web scraping systems, integrate LLMs and neural networks into business processes, and automate routine work to save companies time and money.",
+      "p3": "I take on end-to-end projects — from idea to server deployment. I value transparent deadlines, clean code and clear support after delivery.",
+      "skills_title": "// core skills"
+    },
+    "services": {
+      "label": "02. services",
+      "title": "Services",
+      "bot_title": "Telegram bot development",
+      "bot_text": "Bots of any complexity: order intake, payments, notifications, admin panels, external API integrations.",
+      "scraping_title": "Web scraping & data parsing",
+      "scraping_text": "Data collection from websites and marketplaces, price and competitor monitoring, parsing with anti-bot bypass and export to DB/Excel.",
+      "ai_title": "AI integrations & LLM",
+      "ai_text": "Connecting ChatGPT/Claude to your processes: AI assistants, document processing, content generation, RAG systems.",
+      "auto_title": "Process automation",
+      "auto_text": "Automating routine: reports, mailing, data exchange between services, CRM integrations, scripts and internal tools."
+    },
+    "portfolio": {
+      "label": "03. portfolio",
+      "title": "Portfolio",
+      "mod_text": "A Telegram bot for community moderation: anti-spam, filters, auto-mute, logging and a convenient admin panel.",
+      "garant_text": "Warranty service assistant bot: request status tracking, notifications and database integration.",
+      "crypto_text": "Cryptocurrency monitoring service: rates, threshold alerts, charts and reports delivered to Telegram.",
+      "github": "GitHub",
+      "more": "More projects in my profile"
+    },
+    "contact": {
+      "label": "04. contact",
+      "title": "Get in touch",
+      "subtitle": "Tell me about your task — I will reply within 24 hours and propose a solution with an estimate of time and cost.",
+      "form_name": "Name",
+      "form_contact": "Contact",
+      "form_description": "Task description",
+      "form_budget": "Estimated budget",
+      "name_placeholder": "How should I call you",
+      "contact_placeholder": "Email or @telegram",
+      "description_placeholder": "What needs to be done? Goal, deadlines, examples are welcome",
+      "budget_none": "Not selected",
+      "budget_talk": "let's discuss on a call",
+      "submit": "Send request",
+      "required_note": "* — required fields",
+      "social_github": "GitHub",
+      "social_telegram": "Telegram",
+      "social_email": "Email"
+    },
+    "footer": {
+      "rights": "© 2026 Borys Kravchenko. All rights reserved.",
+      "built": "Built with FastAPI + Tailwind CSS"
+    }
+  },
+  "cn": {
+    "meta": {
+      "title": "Borys Kravchenko — AI自动化工程师与Python开发者",
+      "menu_about": "关于我",
+      "menu_services": "服务",
+      "menu_portfolio": "作品集",
+      "menu_contact": "联系方式"
+    },
+    "hero": {
+      "greeting": "> hello_world()",
+      "role": "AI自动化工程师 <span class=\"text-slate-500\">&amp;</span> Python开发者",
+      "subtitle": "我使用Python、Telegram机器人和LLM实现业务流程自动化。将工程纪律与现代AI技术相结合，快速可靠地解决您的问题。",
+      "cta_contact": "联系我",
+      "cta_portfolio": "查看项目"
+    },
+    "about": {
+      "label": "01. about",
+      "title": "关于我",
+      "p1": "我叫Borys，Python开发者、AI自动化工程师。我的职业生涯始于工程领域：多年<span class=\"text-slate-200 font-medium\">总工程师（Chief Engineer）</span>的工作经历培养了我对结果的责任心、计算的精确性以及构建高负载下稳定运行的流程的能力。",
+      "p2": "如今我将这种方法应用于编程：开发Telegram机器人、网络爬虫系统，将LLM和神经网络集成到业务流程中，并自动化日常事务，为公司节省时间和金钱。",
+      "p3": "我承接端到端项目——从创意到服务器部署。我重视透明的交付周期、整洁的代码和交付后的清晰支持。",
+      "skills_title": "// 核心技能"
+    },
+    "services": {
+      "label": "02. services",
+      "title": "服务",
+      "bot_title": "Telegram机器人开发",
+      "bot_text": "各类复杂度的机器人：订单处理、支付、通知、管理面板、外部API集成。",
+      "scraping_title": "网络爬虫与数据解析",
+      "scraping_text": "从网站和电商平台收集数据、监控价格和竞争对手、绕过反爬机制并导出数据到数据库/Excel。",
+      "ai_title": "AI集成与LLM",
+      "ai_text": "将ChatGPT/Claude接入您的流程：AI助手、文档处理、内容生成、RAG系统。",
+      "auto_title": "流程自动化",
+      "auto_text": "自动化日常事务：报表、邮件群发、服务间数据交换、CRM集成、脚本和内部工具。"
+    },
+    "portfolio": {
+      "label": "03. portfolio",
+      "title": "作品集",
+      "mod_text": "社区管理Telegram机器人：反垃圾、过滤器、自动禁言、日志记录和便捷的管理面板。",
+      "garant_text": "保修服务助手机器人：请求状态跟踪、通知和数据库集成。",
+      "crypto_text": "加密货币监控服务：汇率、阈值提醒、图表，并通过Telegram推送报告。",
+      "github": "GitHub",
+      "more": "更多项目请查看我的主页"
+    },
+    "contact": {
+      "label": "04. contact",
+      "title": "联系我",
+      "subtitle": "告诉我您的任务——我会在24小时内回复，并提供包含时间和成本估算的解决方案。",
+      "form_name": "姓名",
+      "form_contact": "联系方式",
+      "form_description": "任务描述",
+      "form_budget": "大致预算",
+      "name_placeholder": "如何称呼您",
+      "contact_placeholder": "邮箱或@telegram",
+      "description_placeholder": "需要完成什么？最好说明目标、期限和示例",
+      "budget_none": "未选择",
+      "budget_talk": "电话中详谈",
+      "submit": "发送请求",
+      "required_note": "* — 必填字段",
+      "social_github": "GitHub",
+      "social_telegram": "Telegram",
+      "social_email": "邮箱"
+    },
+    "footer": {
+      "rights": "© 2026 Borys Kravchenko. 保留所有权利。",
+      "built": "Built with FastAPI + Tailwind CSS"
+    }
+  }
+}

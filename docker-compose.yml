@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      - DATABASE_PATH=/data/leads.db
+    volumes:
+      # Persist the SQLite database between container restarts
+      - db_data:/data
+      # Nginx serves static files directly from this mount
+      - ./static:/srv/static:ro
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+
+volumes:
+  db_data:

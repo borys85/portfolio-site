@@ -61,7 +61,7 @@ def _send_telegram(lead: dict) -> bool:
 
 
 def _send_email(lead: dict) -> bool:
-    """Send via SMTP (STARTTLS). Returns True on success."""
+    """Send via SMTP. Port 465 = implicit SSL, 587 = STARTTLS. Returns True on success."""
     if not (SMTP_HOST and NOTIFY_EMAIL_TO):
         return False
     msg = EmailMessage()
@@ -70,13 +70,19 @@ def _send_email(lead: dict) -> bool:
     msg["To"] = NOTIFY_EMAIL_TO
     msg.set_content(_format_message(lead))
     try:
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
-            server.ehlo()
-            if SMTP_USER:
-                server.starttls()
+        if SMTP_PORT == 465:
+            with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=15) as server:
+                if SMTP_USER:
+                    server.login(SMTP_USER, SMTP_PASSWORD)
+                server.send_message(msg)
+        else:
+            with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
                 server.ehlo()
-                server.login(SMTP_USER, SMTP_PASSWORD)
-            server.send_message(msg)
+                if SMTP_USER:
+                    server.starttls()
+                    server.ehlo()
+                    server.login(SMTP_USER, SMTP_PASSWORD)
+                server.send_message(msg)
         logger.info("Email notification sent for lead #%s", lead["id"])
         return True
     except Exception:

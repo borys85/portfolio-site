@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Заявка #{{ lead.id }} — Админка</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { ink: { 950: '#0a0e14', 900: '#0f141d', 800: '#161d29', 700: '#1e2735' }, accent: { DEFAULT: '#22d3ee', dark: '#0891b2' } },
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'ui-monospace', 'monospace'] },
+      } },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-ink-950 text-slate-300 font-sans antialiased">
+  <header class="border-b border-white/5 bg-ink-950/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 h-16 flex items-center justify-between">
+      <p class="font-mono font-semibold text-white">&gt; lead<span class="text-accent">#</span>{{ lead.id }}</p>
+      <a href="/admin" class="text-sm hover:text-accent transition-colors">← Все заявки</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-4 sm:px-6 py-10">
+    <div class="rounded-2xl border border-white/10 bg-ink-900 p-6 sm:p-8">
+      <dl class="space-y-5">
+        <div>
+          <dt class="text-xs uppercase tracking-wider text-slate-500 font-mono mb-1">Имя</dt>
+          <dd class="text-lg text-white font-medium">{{ lead.name }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-wider text-slate-500 font-mono mb-1">Контакт</dt>
+          <dd class="text-white">{{ lead.contact }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-wider text-slate-500 font-mono mb-1">Бюджет</dt>
+          <dd class="text-white">{{ lead.budget or '—' }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-wider text-slate-500 font-mono mb-1">Дата</dt>
+          <dd class="font-mono text-sm text-slate-400">{{ lead.created_at.strftime('%d.%m.%Y %H:%M') }} UTC</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-wider text-slate-500 font-mono mb-1">Описание задачи</dt>
+          <dd class="whitespace-pre-wrap text-slate-300 leading-relaxed rounded-lg border border-white/10 bg-ink-800 p-4">{{ lead.description }}</dd>
+        </div>
+      </dl>
+
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
+        {% if lead.contact.startswith('@') %}
+        <a href="https://t.me/{{ lead.contact[1:] }}" target="_blank" rel="noopener"
+           class="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-cyan-300 transition-colors">
+          Написать в Telegram
+        </a>
+        {% elif '@' in lead.contact %}
+        <a href="mailto:{{ lead.contact }}"
+           class="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-cyan-300 transition-colors">
+          Написать на email
+        </a>
+        {% endif %}
+        <form method="post" action="/admin/leads/{{ lead.id }}/delete"
+              onsubmit="return confirm('Удалить заявку #{{ lead.id }}? Действие необратимо.');">
+          <button type="submit"
+                  class="rounded-lg border border-red-500/40 px-5 py-2.5 text-sm font-semibold text-red-400 hover:bg-red-500/10 transition-colors">
+            Удалить заявку
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

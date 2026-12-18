@@ -4,6 +4,17 @@ services:
     restart: unless-stopped
     environment:
       - DATABASE_PATH=/data/leads.db
+      # Admin panel (set in .env file next to docker-compose.yml)
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - ADMIN_SECRET=${ADMIN_SECRET:-}
+      # Lead notifications (optional)
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - NOTIFY_EMAIL_TO=${NOTIFY_EMAIL_TO:-}
     volumes:
       # Persist the SQLite database between container restarts
       - db_data:/data

@@ -38,10 +38,6 @@
   <!-- ===== Header / Nav ===== -->
   <header class="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-ink-950/80 backdrop-blur-md">
     <nav class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#hero" class="font-mono font-semibold text-white text-lg tracking-tight">
-        bk<span class="text-accent">_</span>kravchenko
-      </a>
-
       <div class="hidden md:flex items-center gap-8 text-sm font-medium">
         <a href="#about" data-i18n="meta.menu_about">Обо мне</a>
         <a href="#services" data-i18n="meta.menu_services">Услуги</a>
@@ -83,7 +79,8 @@
       <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px]"></div>
       <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[720px] rounded-full bg-accent/10 blur-[140px]"></div>
 
-      <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6 grid gap-12 lg:grid-cols-3 lg:gap-8 items-center">
+        <div class="lg:col-span-2">
         <p class="font-mono text-accent text-sm mb-4" data-i18n="hero.greeting">&gt; hello_world()</p>
         <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight">
           Borys Kravchenko
@@ -116,6 +113,20 @@
           <span class="rounded-full border border-white/10 bg-ink-800/60 px-3 py-1.5">Scraping</span>
           <span class="rounded-full border border-white/10 bg-ink-800/60 px-3 py-1.5">Docker</span>
         </div>
+        </div>
+
+        <!-- Photo / avatar -->
+        <div class="flex justify-center lg:justify-end">
+          <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl border border-white/10 bg-gradient-to-br from-accent/20 via-ink-800 to-ink-900 overflow-hidden shadow-2xl shadow-accent/10">
+            <!-- Placeholder shown until static/img/borys.jpg is added -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="font-mono text-6xl font-semibold text-accent/60 select-none">BK</span>
+            </div>
+            <img src="/static/img/borys.jpg" alt="Borys Kravchenko"
+                 class="absolute inset-0 w-full h-full object-cover object-top"
+                 onerror="this.style.display='none'" />
+          </div>
+        </div>
       </div>
     </section>
 
@@ -147,11 +158,14 @@
           <div class="rounded-2xl border border-white/10 bg-ink-900 p-6">
             <h3 class="font-mono text-sm text-accent mb-4" data-i18n="about.skills_title">// ключевые навыки</h3>
             <ul class="space-y-3 text-sm">
-              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Python, FastAPI, SQLAlchemy</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Python, FastAPI, SQLAlchemy, Alembic</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Go (Golang), JavaScript (ES6+)</li>
               <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Telegram-боты (aiogram)</li>
-              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>LLM-интеграции (OpenAI API, промпт-инжиниринг)</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>LLM-интеграции (OpenAI, Ollama, LangChain, промпт-инжиниринг)</li>
               <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Web scraping (Playwright, BeautifulSoup)</li>
-              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Docker, Linux, CI/CD</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Docker, docker-compose, CI/CD (GitHub Actions)</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>PostgreSQL, SQLite, Redis, асинхронный Python (asyncio, Celery)</li>
+              <li class="flex items-start gap-3"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>Асинхронные API, WebSocket, RBAC, микросервисная архитектура</li>
             </ul>
           </div>
         </div>
@@ -218,18 +232,43 @@
         <p class="font-mono text-accent text-sm mb-2" data-i18n="portfolio.label">03. portfolio</p>
         <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="portfolio.title">Портфолио</h2>
 
-        <div class="mt-10 grid gap-6 md:grid-cols-3">
-          <!-- Mod Bot -->
-          <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
-            <div class="h-36 bg-gradient-to-br from-accent/20 via-ink-800 to-ink-900 flex items-center justify-center">
-              <span class="font-mono text-3xl font-semibold text-accent/70">MOD</span>
+        <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- AgentMyco (in development) -->
+          <article class="relative flex flex-col rounded-2xl border border-accent/30 bg-ink-900 overflow-hidden hover:border-accent/60 transition-colors">
+            <span class="absolute top-3 right-3 z-10 rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] font-medium text-amber-300" data-i18n="portfolio.dev_badge">В разработке</span>
+            <div class="h-28 bg-gradient-to-br from-accent/30 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-2xl font-semibold text-accent/80">AGT</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-lg font-semibold text-white">Mod Bot</h3>
-              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="portfolio.mod_text">
-                Telegram-бот для модерации сообществ: анти-спам, фильтры, авто-муры, логирование и удобная админка.
+              <h3 class="text-lg font-semibold text-white">AgentMyco</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed" data-i18n="portfolio.agentmyco_text">
+                Платформа координации ИИ-агентов для enterprise: общий контекстный стор с семантическим поиском, маршрутизация задач по компетенциям, RBAC и аудит каждого шага.
               </p>
-              <a href="https://github.com/borys85" target="_blank" rel="noopener"
+              <div class="mt-4 flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
+                <span class="rounded border border-white/10 px-2 py-0.5">FastAPI</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">SQLAlchemy</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">Ollama</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">Docker</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Scraper Chain LLM -->
+          <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
+            <div class="h-28 bg-gradient-to-br from-accent/20 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-2xl font-semibold text-accent/70">LLM</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-semibold text-white">scraper-chain-local-llm</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed" data-i18n="portfolio.scraper_text">
+                Автоматическая генерация веб-скраперов с помощью локальной LLM (Ollama) и цепочек LangChain. Полностью офлайн, без облачных зависимостей.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
+                <span class="rounded border border-white/10 px-2 py-0.5">Python</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">Ollama</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">LangChain</span>
+              </div>
+              <a href="https://github.com/borys85/scraper-chain-local-llm" target="_blank" rel="noopener"
                  class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-cyan-300 transition-colors">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
                 <span data-i18n="portfolio.github">GitHub</span>
@@ -237,17 +276,22 @@
             </div>
           </article>
 
-          <!-- Garant Bot -->
+          <!-- TaskVault Bot -->
           <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
-            <div class="h-36 bg-gradient-to-br from-emerald-500/20 via-ink-800 to-ink-900 flex items-center justify-center">
-              <span class="font-mono text-3xl font-semibold text-emerald-400/70">GAR</span>
+            <div class="h-28 bg-gradient-to-br from-emerald-500/20 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-2xl font-semibold text-emerald-400/70">TASK</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-lg font-semibold text-white">Garant Bot</h3>
-              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="portfolio.garant_text">
-                Бот-помощник по гарантийному обслуживанию: проверка статуса заявки, уведомления и интеграция с базой данных.
+              <h3 class="text-lg font-semibold text-white">TaskVault Bot</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed" data-i18n="portfolio.taskvault_text">
+                Telegram-бот для управления задачами: создание, просмотр и экспорт задач прямо в Telegram. Данные в SQLite, переживают перезапуски.
               </p>
-              <a href="https://github.com/borys85" target="_blank" rel="noopener"
+              <div class="mt-4 flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
+                <span class="rounded border border-white/10 px-2 py-0.5">Python</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">aiogram</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">SQLite</span>
+              </div>
+              <a href="https://github.com/borys85/taskvault_bot" target="_blank" rel="noopener"
                  class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-cyan-300 transition-colors">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
                 <span data-i18n="portfolio.github">GitHub</span>
@@ -255,17 +299,91 @@
             </div>
           </article>
 
-          <!-- Crypto Tracker -->
+          <!-- Crypto Price Tracker -->
           <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
-            <div class="h-36 bg-gradient-to-br from-amber-500/20 via-ink-800 to-ink-900 flex items-center justify-center">
-              <span class="font-mono text-3xl font-semibold text-amber-400/70">₿TC</span>
+            <div class="h-28 bg-gradient-to-br from-amber-500/20 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-2xl font-semibold text-amber-400/70">₿TC</span>
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-lg font-semibold text-white">Crypto Tracker</h3>
-              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="portfolio.crypto_text">
-                Сервис мониторинга криптовалют: курсы, алерты по пороговым значениям, графики и отчёты в Telegram.
+              <h3 class="text-lg font-semibold text-white">Crypto Price Tracker</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed" data-i18n="portfolio.crypto_text">
+                Асинхронный сервис сбора цен криптовалют: Deribit → PostgreSQL → FastAPI → Celery. Публичное API для получения котировок.
               </p>
-              <a href="https://github.com/borys85" target="_blank" rel="noopener"
+              <div class="mt-4 flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
+                <span class="rounded border border-white/10 px-2 py-0.5">FastAPI</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">Celery</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">PostgreSQL</span>
+              </div>
+              <a href="https://github.com/borys85/deribit-price-tracker" target="_blank" rel="noopener"
+                 class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-cyan-300 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
+                <span data-i18n="portfolio.github">GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- AutoDeploy -->
+          <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
+            <div class="h-28 bg-gradient-to-br from-violet-500/20 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-2xl font-semibold text-violet-400/70">CI/CD</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-semibold text-white">AutoDeploy</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed" data-i18n="portfolio.autodeploy_text">
+                Система автоматического деплоя: приватный Docker Registry, Watchtower для автообновления контейнеров и CI/CD пайплайн.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
+                <span class="rounded border border-white/10 px-2 py-0.5">Docker</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">Watchtower</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">Make</span>
+              </div>
+              <a href="https://github.com/borys85/autodeploy" target="_blank" rel="noopener"
+                 class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-cyan-300 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
+                <span data-i18n="portfolio.github">GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Ergo Assistant -->
+          <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
+            <div class="h-28 bg-gradient-to-br from-sky-500/20 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-2xl font-semibold text-sky-400/70">AI</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-semibold text-white">Ergo Assistant</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed" data-i18n="portfolio.ergo_text">
+                Локальный ИИ-ассистент по эргономике рабочего места на базе Llama 3.2 и Ollama. Данные не покидают компьютер.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
+                <span class="rounded border border-white/10 px-2 py-0.5">Llama 3.2</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">Ollama</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">Python</span>
+              </div>
+              <a href="https://github.com/borys85/ergo-assistant-local" target="_blank" rel="noopener"
+                 class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-cyan-300 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
+                <span data-i18n="portfolio.github">GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PDF Generator -->
+          <article class="flex flex-col rounded-2xl border border-white/10 bg-ink-900 overflow-hidden hover:border-accent/50 transition-colors">
+            <div class="h-28 bg-gradient-to-br from-rose-500/20 via-ink-800 to-ink-900 flex items-center justify-center">
+              <span class="font-mono text-2xl font-semibold text-rose-400/70">PDF</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-semibold text-white">PDF Generator</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed" data-i18n="portfolio.pdf_text">
+                CLI-инструмент для генерации PDF-документов из HTML-шаблонов. Поддержка кириллицы и подстановка данных из CSV.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2 font-mono text-[10px] text-slate-500">
+                <span class="rounded border border-white/10 px-2 py-0.5">Python</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">xhtml2pdf</span>
+                <span class="rounded border border-white/10 px-2 py-0.5">CLI</span>
+              </div>
+              <a href="https://github.com/borys85/pdf-generator" target="_blank" rel="noopener"
                  class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-cyan-300 transition-colors">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
                 <span data-i18n="portfolio.github">GitHub</span>
@@ -300,13 +418,15 @@
                        class="w-full rounded-lg border border-white/10 bg-ink-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
                        data-i18n-placeholder="contact.name_placeholder"
                        placeholder="Как к вам обращаться" />
+                <p class="mt-1.5 text-xs text-slate-500" data-i18n="contact.hint_name">Минимум 2 символа</p>
               </div>
               <div>
                 <label for="contact" class="block text-sm font-medium text-slate-200 mb-1.5"><span data-i18n="contact.form_contact">Контакт</span> <span class="text-accent">*</span></label>
-                <input type="text" id="contact" name="contact" required
+                <input type="text" id="contact" name="contact" required minlength="3"
                        class="w-full rounded-lg border border-white/10 bg-ink-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
                        data-i18n-placeholder="contact.contact_placeholder"
                        placeholder="Email или @telegram" />
+                <p class="mt-1.5 text-xs text-slate-500" data-i18n="contact.hint_contact">Минимум 3 символа: email или @ник в Telegram</p>
               </div>
             </div>
 
@@ -316,6 +436,7 @@
                         class="w-full rounded-lg border border-white/10 bg-ink-800 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors resize-y"
                         data-i18n-placeholder="contact.description_placeholder"
                         placeholder="Что нужно сделать? Желательно: цель, сроки, примеры"></textarea>
+              <p class="mt-1.5 text-xs text-slate-500" data-i18n="contact.hint_description">Минимум 10 символов — чем подробнее, тем точнее оценка</p>
             </div>
 
             <div>
@@ -329,6 +450,7 @@
                 <option value="более $3000">более $3000</option>
                 <option value="обсудим" data-i18n="contact.budget_talk">обсудим на созвоне</option>
               </select>
+              <p class="mt-1.5 text-xs text-slate-500" data-i18n="contact.hint_budget">Необязательное поле — можно не выбирать</p>
             </div>
 
             <div id="form-message" class="hidden rounded-lg px-4 py-3 text-sm"></div>

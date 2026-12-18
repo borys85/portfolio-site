@@ -100,6 +100,10 @@ function initLeadForm() {
       showFormMessage('Имя должно быть не короче 2 символов / Name must be at least 2 characters', true);
       return;
     }
+    if (data.contact.length < 3) {
+      showFormMessage('Контакт должен быть не короче 3 символов / Contact must be at least 3 characters', true);
+      return;
+    }
     if (data.description.length < 10) {
       showFormMessage(
         'Описание задачи должно быть не короче 10 символов / Description must be at least 10 characters',
